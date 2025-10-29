@@ -1,0 +1,41 @@
+---
+- name: Install software on Azure Ubuntu VMs
+  hosts: azure_vms
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install nginx and git
+      apt:
+        name:
+          - nginx
+          - git
+        state: present
+
+    - name: Ensure nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy custom index.html to web root
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: root
+        mode: "0644"
+
+    - name: Print nginx version
+      command: nginx -v
+      register: nginx_version
+      failed_when: false
+      changed_when: false
+
+    - name: Show nginx version output
+      debug:
+        var: nginx_version.stderr

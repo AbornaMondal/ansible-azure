@@ -1,0 +1,7 @@
+Commands for Pem file 
+
+1. mkdir "%USERPROFILE%\.ssh"
+2. move "%USERPROFILE%\Downloads\ansible-awx-ubuntu-vm.pem" "%USERPROFILE%\.ssh\myvm-key.pem"
+4. icacls "%USERPROFILE%\.ssh\myvm-key.pem" /inheritance:r /grant:r "%USERNAME%:(R)"
+##renamed the pem file 
+ssh -i "%USERPROFILE%\.ssh\ansible-awx-ubuntu-vm.pem" ubuntu@172.174.240.31
